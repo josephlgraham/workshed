@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'About · Workshed',
   description: 'What Workshed is, why it exists, and how to follow it.',
-}
+  path: '/about/',
+})
 
 export default function AboutPage() {
   return (
@@ -45,9 +46,9 @@ export default function AboutPage() {
       }}>
         <p>
           Workshed is a gardening site organized around the three things you
-          actually do out there: <a href="/plan" style={linkStyle}>Plan</a> what
-          goes where, <a href="/build" style={linkStyle}>Build</a> the beds and
-          water systems, and <a href="/grow" style={linkStyle}>Grow</a> what you
+          actually do out there: <a href="/plan/" style={linkStyle}>Plan</a> what
+          goes where, <a href="/build/" style={linkStyle}>Build</a> the beds and
+          water systems, and <a href="/grow/" style={linkStyle}>Grow</a> what you
           put in the ground. Each section holds the calculators that fit it
           alongside the writing that goes with them.
         </p>
@@ -63,22 +64,14 @@ export default function AboutPage() {
         </p>
 
         <p>
-          <a href="/field" style={linkStyle}>Field Notes</a> is the slower part
-          of the site. Longer writing about what is working, what is not, and
-          what the garden has taught through failure and repetition. The garden
-          is real and working, and the notes are written close to when things
-          happen.
+          <a href="/field/" style={linkStyle}>Field Notes</a> is the longer
+          writing, about what worked, what did not, and what the garden taught
+          through failure and repetition. It gets added to when there is
+          something worth saying.
         </p>
 
         <p>
-          <a href="/gear" style={linkStyle}>Gear</a> is the tools and supplies I
-          actually reach for, listed with the reason I use them. It is still
-          coming together. Nothing lands there because someone paid for the slot,
-          and if a thing broke or disappointed me I will say so.
-        </p>
-
-        <p>
-          There is a <a href="/garden" style={linkStyle}>garden page</a> with
+          There is a <a href="/garden/" style={linkStyle}>garden page</a> with
           current conditions and what is going on in the beds, updated as the
           season moves, and a recycling game called{' '}
           <a href="/games/sort-it.html" style={linkStyle}>Sort It!</a> when you want a break
@@ -95,7 +88,7 @@ export default function AboutPage() {
 
         <p>
           Questions or corrections go to{' '}
-          <a href="/contact" style={linkStyle}>the contact page</a>.
+          <a href="/contact/" style={linkStyle}>the contact page</a>.
         </p>
       </article>
 

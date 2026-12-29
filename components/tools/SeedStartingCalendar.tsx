@@ -327,7 +327,7 @@ export default function SeedStartingCalendar() {
         </label>
         <p style={hintStyle}>
           Don&rsquo;t know yours?{' '}
-          <a href="/tools/frost-dates" style={{ color: 'var(--green)', textDecoration: 'underline' }}>
+          <a href="/tools/frost-dates/" style={{ color: 'var(--green)', textDecoration: 'underline' }}>
             Find it with the frost date planner.
           </a>
         </p>

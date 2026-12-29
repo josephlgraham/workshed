@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import WormBinSizer from '@/components/tools/WormBinSizer'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Worm Bin Sizer · Workshed',
+export const metadata = pageMeta({
+  title: 'Worm Bin Size Calculator · Workshed',
   description: 'How big a worm bin you need, how many red wigglers to buy, and how much bedding to start with. Based on your household size and how many scraps you produce each week.',
-}
+  path: '/tools/worm-bin/',
+})
 
 export default function WormBinPage() {
   return (
@@ -24,7 +25,7 @@ export default function WormBinPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Soil</span>
       </nav>
@@ -233,19 +234,19 @@ export default function WormBinPage() {
           gap: '1rem',
         }} className="ws-pairs-grid">
           <PairCard
-            href="/tools/compost-ratio"
+            href="/tools/compost-ratio/"
             label="Compost Ratio Calculator"
             blurb="For the outdoor pile. Browns and greens, worked out so it heats up."
             status="live"
           />
           <PairCard
-            href="/tools/soil-volume"
+            href="/tools/soil-volume/"
             label="Raised Bed Soil Calculator"
             blurb="Work castings into your bed fill. Figure out how much soil you need first."
             status="live"
           />
           <PairCard
-            href="/tools/mulch"
+            href="/tools/mulch/"
             label="Mulch Math"
             blurb="Top-dress with castings or finished compost. Cubic yards by bed."
             status="live"

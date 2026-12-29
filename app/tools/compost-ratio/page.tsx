@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import CompostRatioCalculator from '@/components/tools/CompostRatioCalculator'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Compost Ratio Calculator · Workshed',
+export const metadata = pageMeta({
+  title: 'Compost Calculator: Browns to Greens Ratio · Workshed',
   description: 'Get the browns-to-greens ratio right so your pile actually heats up. Add your materials, see your estimated C:N ratio, and get a plain recommendation.',
-}
+  path: '/tools/compost-ratio/',
+})
 
 export default function CompostRatioPage() {
   return (
@@ -24,7 +25,7 @@ export default function CompostRatioPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Soil</span>
       </nav>
@@ -216,19 +217,19 @@ export default function CompostRatioPage() {
           gap: '1rem',
         }} className="ws-pairs-grid">
           <PairCard
-            href="/tools/soil-volume"
+            href="/tools/soil-volume/"
             label="Raised Bed Soil Calculator"
             blurb="Compost is one of the key ingredients. Figure out how much fill you need first."
             status="live"
           />
           <PairCard
-            href="/tools/mulch"
+            href="/tools/mulch/"
             label="Mulch Math"
             blurb="Finished compost makes an excellent top-dress. Cubic yards by bed, bags versus bulk."
             status="live"
           />
           <PairCard
-            href="/tools/worm-bin"
+            href="/tools/worm-bin/"
             label="Worm Bin Sizer"
             blurb="Vermicomposting handles the kitchen scraps year-round, no outdoor pile required."
             status="live"

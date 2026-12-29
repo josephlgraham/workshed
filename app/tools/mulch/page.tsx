@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import MulchCalculator from '@/components/tools/MulchCalculator'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Mulch Math · Workshed',
+export const metadata = pageMeta({
+  title: 'Mulch Calculator: Cubic Yards and Bags · Workshed',
   description: 'How much mulch you actually need for your beds, paths, or tree rings. Pick a depth, enter your area, get cubic yards, cubic feet, and bag counts. Then buy 10% more.',
-}
+  path: '/tools/mulch/',
+})
 
 export default function MulchPage() {
   return (
@@ -24,7 +25,7 @@ export default function MulchPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Mulch</span>
       </nav>
@@ -41,7 +42,7 @@ export default function MulchPage() {
         color: 'var(--ink)',
         marginBottom: '1rem',
       }}>
-        Mulch Math
+        Mulch Calculator
       </h1>
 
       <p style={{

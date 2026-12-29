@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import SoilVolumeCalculator from '@/components/tools/SoilVolumeCalculator'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Raised Bed Soil Calculator · Workshed',
   description: 'How much soil you need to fill a raised bed, what to fill it with, and what to add to it once it is in there. Pick a bed size, choose a recipe, and get the volume broken down by ingredient.',
-}
+  path: '/tools/soil-volume/',
+})
 
 export default function SoilVolumePage() {
   return (
@@ -24,7 +25,7 @@ export default function SoilVolumePage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Soil</span>
       </nav>
@@ -56,7 +57,7 @@ export default function SoilVolumePage() {
         and what to add to it once it is in there. Pick a bed size, choose a
         recipe, and get the volume broken down by ingredient. Then top-dress
         with{' '}
-        <a href="/tools/mulch" style={inlineLinkStyle}>mulch math</a>{' '}
+        <a href="/tools/mulch/" style={inlineLinkStyle}>mulch calculator</a>{' '}
         once the bed is planted.
       </p>
 
@@ -294,19 +295,19 @@ export default function SoilVolumePage() {
           gap: '1rem',
         }} className="ws-pairs-grid">
           <PairCard
-            href="/tools/mulch"
+            href="/tools/mulch/"
             label="Mulch Math"
             blurb="Top-dress a freshly filled bed. Cubic yards by depth, bags versus bulk."
             status="live"
           />
           <PairCard
-            href="/tools/compost-ratio"
+            href="/tools/compost-ratio/"
             label="Compost Ratio Calculator"
             blurb="Browns and greens, worked out so the pile actually heats up."
             status="live"
           />
           <PairCard
-            href="/tools/hugelkultur"
+            href="/tools/hugelkultur/"
             label="Hugelkultur Calculator"
             blurb="Filling a hugel bed? Wood goes at the bottom. This breaks down how much of each layer you need."
             status="live"

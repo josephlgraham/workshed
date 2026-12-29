@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Privacy · Workshed',
   description: 'Privacy policy for Workshed.',
-}
+  path: '/privacy/',
+})
 
 export default function PrivacyPage() {
   return (
@@ -70,7 +71,7 @@ export default function PrivacyPage() {
 
         <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
           Questions can go to the{' '}
-          <a href="/contact" style={linkStyle}>contact page</a>.
+          <a href="/contact/" style={linkStyle}>contact page</a>.
         </p>
       </article>
 

@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
 import type { Bucket, Tool } from '@/lib/types'
 import { BUCKETS, getToolsByBucket } from '@/lib/garden'
@@ -5,7 +6,11 @@ import IntentSearch from '@/components/IntentSearch'
 import WhimsyWord from '@/components/WhimsyWord'
 import SortItCallout from '@/components/SortItCallout'
 
-export const metadata = { title: "Workshed · Plan, build, grow." }
+export const metadata = pageMeta({
+  title: 'Workshed · Garden calculators and planners',
+  description: 'Free garden calculators and planners: raised bed soil, mulch, compost, rainwater, frost dates by ZIP, seed starting, and square foot layouts.',
+  path: '/',
+})
 
 const GRADIENTS: Record<string, string> = {
   water: 'radial-gradient(ellipse at 50% 30%, rgba(120,160,200,0.6) 0%, transparent 60%), linear-gradient(180deg, #5a7a90 0%, #3a5a70 50%, #1a3040 100%)',
@@ -80,7 +85,7 @@ export default function HomePage() {
                 paddingBottom: '1rem', borderBottom: `2px solid ${b.accent}`,
               }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', flexWrap: 'wrap' }}>
-                  <a href={`/${b.id}`} style={{ textDecoration: 'none' }}>
+                  <a href={`/${b.id}/`} style={{ textDecoration: 'none' }}>
                     <h2 style={{
                       fontFamily: 'var(--font-display)', fontWeight: 800,
                       fontSize: 'clamp(2rem, 5vw, 3.25rem)', lineHeight: 0.9,
@@ -141,9 +146,9 @@ export default function HomePage() {
           marginBottom: '2rem', paddingBottom: '1rem', borderBottom: '1px solid var(--rule)',
         }}>
           <h2 style={{ fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: '1.75rem', letterSpacing: '-0.01em', color: 'var(--ink)' }}>From the field notes</h2>
-          <a href="/field" className="ws-home-more" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink)', textDecoration: 'none' }}>All notes <span className="ws-arrow">→</span></a>
+          <a href="/field/" className="ws-home-more" style={{ fontFamily: 'var(--font-sans)', fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--ink)', textDecoration: 'none' }}>All notes <span className="ws-arrow">→</span></a>
         </div>
-        <a href="/field/a-ram-pump-for-the-stream" className="ws-home-note" style={{ display: 'block', textDecoration: 'none', color: 'inherit', borderTop: '2px solid var(--ink)', paddingTop: '1.5rem', maxWidth: '70ch' }}>
+        <a href="/field/a-ram-pump-for-the-stream/" className="ws-home-note" style={{ display: 'block', textDecoration: 'none', color: 'inherit', borderTop: '2px solid var(--ink)', paddingTop: '1.5rem', maxWidth: '70ch' }}>
           <span style={{ display: 'inline-block', fontFamily: 'var(--font-sans)', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--paper)', background: 'var(--green)', padding: '0.3rem 0.6rem', marginBottom: '1rem' }}>Field Note · Build</span>
           <h3 style={{ fontFamily: 'var(--font-serif)', fontWeight: 600, fontSize: 'clamp(1.6rem, 3.5vw, 2.25rem)', lineHeight: 1.1, color: 'var(--ink)', marginBottom: '0.75rem', letterSpacing: '-0.015em' }} className="ws-home-note-h">A ram pump for the stream</h3>
           <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem', lineHeight: 1.6, color: 'var(--ink-soft)' }}>

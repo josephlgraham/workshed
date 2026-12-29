@@ -95,8 +95,7 @@ export const sortGame = {
 
 /** Landing pages and cross-cutting sections, so the search can point at a whole
  *  area of the site, not just a single calculator. Keywords stay lean on purpose
- *  so a specific tool still outranks its parent section. Gear is `soon` until it
- *  has real picks — the result row shows an honest "Soon" badge until then. */
+ *  so a specific tool still outranks its parent section. */
 const SECTION_ENTRIES: SearchEntry[] = [
   ...BUCKETS.map((b): SearchEntry => ({
     title: b.label,
@@ -108,19 +107,8 @@ const SECTION_ENTRIES: SearchEntry[] = [
     keywords: [b.label, b.tagline, b.id].join(' ').toLowerCase(),
   })),
   {
-    title: 'Gear',
-    href: '/gear',
-    blurb: 'The tools and supplies I actually reach for — recommended in context, never for the placement.',
-    area: 'gear',
-    kind: 'section',
-    status: 'soon',
-    keywords:
-      'gear tools supplies equipment kit recommendations reviews buy purchase shopping product picks ' +
-      'shovel spade hose gloves pruners shears wheelbarrow rake what should i buy what to buy',
-  },
-  {
     title: 'Field Notes',
-    href: '/field',
+    href: '/field/',
     blurb: 'The running journal — projects, experiments, and what actually happened out in the dirt.',
     area: 'field',
     kind: 'section',

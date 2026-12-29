@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import SeedStartingCalendar, { SpecialCasesGrid } from '@/components/tools/SeedStartingCalendar'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Seed Starting Calendar · Workshed',
+export const metadata = pageMeta({
+  title: 'Seed Starting Calendar by Last Frost Date · Workshed',
   description: 'Pick your last frost date. Get a schedule for every common warm- and cool-season crop. Direct sow leads where it should, indoor starts show up only where they earn their keep.',
-}
+  path: '/tools/seed-starting/',
+})
 
 export default function SeedStartingPage() {
   return (
@@ -24,7 +25,7 @@ export default function SeedStartingPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Timing</span>
       </nav>

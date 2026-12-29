@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import HugelkulturCalculator from '@/components/tools/HugelkulturCalculator'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Hugelkultur Calculator · Workshed',
+export const metadata = pageMeta({
+  title: 'Hugelkultur Calculator: Wood, Soil, Compost · Workshed',
   description: 'Wood, soil, and compost ratios for a raised hugelkultur bed. How much of each material you need, how deep to bury the wood, and what to expect as it decomposes.',
-}
+  path: '/tools/hugelkultur/',
+})
 
 export default function HugelkulturPage() {
   return (
@@ -24,7 +25,7 @@ export default function HugelkulturPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Soil</span>
       </nav>
@@ -218,19 +219,19 @@ export default function HugelkulturPage() {
           gap: '1rem',
         }} className="ws-pairs-grid">
           <PairCard
-            href="/tools/soil-volume"
+            href="/tools/soil-volume/"
             label="Raised Bed Soil Calculator"
             blurb="Calculate the soil fill needed above the wood layer. Has a built-in hugelkultur mode."
             status="live"
           />
           <PairCard
-            href="/tools/compost-ratio"
+            href="/tools/compost-ratio/"
             label="Compost Ratio Calculator"
             blurb="The nitrogen layer between the wood and soil is essentially a hot compost layer."
             status="live"
           />
           <PairCard
-            href="/tools/mulch"
+            href="/tools/mulch/"
             label="Mulch Math"
             blurb="Top-dress the established bed each season to maintain the soil layer as it settles."
             status="live"

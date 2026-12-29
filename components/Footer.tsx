@@ -17,23 +17,22 @@ export default function Footer() {
     }} className="ws-footer">
       <div>
         <strong style={{ display: 'block', color: 'var(--ink)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.75rem', fontSize: '0.68rem' }}>Workshed</strong>
-        <a href="/about" style={linkStyle} className="ws-footer-link">About</a>
-        <a href="/contact" style={linkStyle} className="ws-footer-link">Contact</a>
+        <a href="/about/" style={linkStyle} className="ws-footer-link">About</a>
+        <a href="/contact/" style={linkStyle} className="ws-footer-link">Contact</a>
         <a href="/feed.xml" style={linkStyle} className="ws-footer-link">RSS</a>
         <a href="https://www.facebook.com/profile.php?id=61593387242361" target="_blank" rel="noopener noreferrer" style={linkStyle} className="ws-footer-link">Facebook</a>
       </div>
       <div>
         <strong style={{ display: 'block', color: 'var(--ink)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.75rem', fontSize: '0.68rem' }}>Sections</strong>
-        <a href="/plan" style={linkStyle} className="ws-footer-link">Plan</a>
-        <a href="/build" style={linkStyle} className="ws-footer-link">Build</a>
-        <a href="/grow" style={linkStyle} className="ws-footer-link">Grow</a>
-        <a href="/field" style={linkStyle} className="ws-footer-link">Field Notes</a>
-        <a href="/gear" style={linkStyle} className="ws-footer-link">Gear</a>
+        <a href="/plan/" style={linkStyle} className="ws-footer-link">Plan</a>
+        <a href="/build/" style={linkStyle} className="ws-footer-link">Build</a>
+        <a href="/grow/" style={linkStyle} className="ws-footer-link">Grow</a>
+        <a href="/field/" style={linkStyle} className="ws-footer-link">Field Notes</a>
       </div>
       <div>
         <strong style={{ display: 'block', color: 'var(--ink)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.75rem', fontSize: '0.68rem' }}>Notes</strong>
-        <a href="/disclosure" style={linkStyle} className="ws-footer-link">Disclosure</a>
-        <a href="/privacy" style={linkStyle} className="ws-footer-link">Privacy</a>
+        <a href="/disclosure/" style={linkStyle} className="ws-footer-link">Disclosure</a>
+        <a href="/privacy/" style={linkStyle} className="ws-footer-link">Privacy</a>
       </div>
 
       <div style={{
@@ -50,7 +49,7 @@ export default function Footer() {
         fontSize: '0.65rem',
       }}>
         <span>© {new Date().getFullYear()} Workshed</span>
-        <a href="/colophon" aria-label="About this mark" style={{
+        <a href="/colophon/" aria-label="About this mark" style={{
           fontSize: '0.95rem',
           letterSpacing: '0.1em',
           opacity: 0.7,
