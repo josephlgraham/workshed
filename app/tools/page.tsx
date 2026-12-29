@@ -1,8 +1,13 @@
+import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
 import type { Tool, Bucket } from '@/lib/types'
 import { getFeaturedTool, getToolsByStatus } from '@/lib/garden'
 
-export const metadata = { title: 'Tools · Workshed' }
+export const metadata = pageMeta({
+  title: 'Free Garden Calculators and Planners · Workshed',
+  description: 'Every Workshed calculator in one place: soil, mulch, compost, rainwater, frost dates, seed starting, square foot planning, hugelkultur, and worm bins.',
+  path: '/tools/',
+})
 
 /* Each tool hovers to its own bucket's accent, for cross-site consistency. */
 const BUCKET_ACCENT: Record<Bucket, string> = {

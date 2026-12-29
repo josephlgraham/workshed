@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import FrostCalculator from '@/components/tools/FrostCalculator'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Frost Dates & Protection · Workshed',
-  description: 'Look up your average frost dates by ZIP. Then enter tonight’s forecast low and figure out which plants survive, which need cover, and which are already writing their wills.',
-}
+export const metadata = pageMeta({
+  title: 'Frost Dates by ZIP Code and Plant Protection · Workshed',
+  description: "Look up your average frost dates by ZIP. Then enter tonight’s forecast low and figure out which plants survive, which need cover, and which are already writing their wills.",
+  path: '/tools/frost-dates/',
+})
 
 export default function FrostDatesPage() {
   return (
@@ -24,7 +25,7 @@ export default function FrostDatesPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Frost</span>
       </nav>
@@ -259,10 +260,10 @@ export default function FrostDatesPage() {
             dehydration published in Plant and Cell Physiology. The
             practical frost tolerance data draws from extension programs at
             SDSU, Texas A&amp;M, UMass Amherst, and Sustainable Market
-            Farming. The ZIP-prefix frost date table is built from NOAA
-            30-year normals for the 1991-2020 period, aggregated by 3-digit
-            ZIP region. Pairs with the{' '}
-            <a href="/tools/seed-starting" style={{ color: 'var(--green)', textDecoration: 'underline' }}>
+            Farming. The frost dates are
+            NOAA&rsquo;s published 32°F freeze normals for 1991-2020, taken
+            from the station nearest each ZIP code. Pairs with the{' '}
+            <a href="/tools/seed-starting/" style={{ color: 'var(--green)', textDecoration: 'underline' }}>
               seed starting calendar
             </a>.
           </p>

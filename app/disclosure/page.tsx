@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Disclosure · Workshed',
-  description: 'Affiliate and editorial disclosure for Workshed.',
-}
+  description: 'Who pays for Workshed, and what that does not change.',
+  path: '/disclosure/',
+})
 
 export default function DisclosurePage() {
   return (
@@ -44,28 +45,24 @@ export default function DisclosurePage() {
         gap: '1.25rem',
       }}>
         <p>
-          Some links on this site are affiliate links. If you click one and
-          make a purchase, I may receive a small commission at no added cost to
-          you. Affiliate relationships do not influence what gets recommended or
-          how tools and methods are described.
+          There are no affiliate links on this site right now. Nobody pays to be
+          mentioned here.
+        </p>
+
+        <p>
+          If that changes, the links will be marked, and this page will say who
+          pays and how. It will not change what gets recommended or how tools
+          and methods are described.
         </p>
 
         <p>
           The calculators produce math. The editorial sections describe what
-          works in practice. Neither is shaped by who sells what. If something
-          is worth buying, it gets a link. If it is not, it does not appear on
-          this site at all.
-        </p>
-
-        <p>
-          This site is a participant in the Amazon Services LLC Associates
-          Program, an affiliate advertising program designed to provide a means
-          to earn fees by linking to Amazon.com and affiliated sites.
+          works in practice. Neither is shaped by who sells what.
         </p>
 
         <p style={{ fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
           Questions about a specific link or recommendation can go to the{' '}
-          <a href="/contact" style={linkStyle}>contact page</a>.
+          <a href="/contact/" style={linkStyle}>contact page</a>.
         </p>
       </article>
 

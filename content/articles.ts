@@ -6,7 +6,7 @@ import type { Article } from '@/lib/types'
 export const articles: Article[] = [
   {
     slug: 'ram-pumps',
-    href: '/build/ram-pumps',
+    href: '/build/ram-pumps/',
     title: 'Ram pumps, explained simply',
     blurb: 'Moving water uphill with no electricity. How the hydraulic ram actually works, and when it is worth building one.',
     bucket: 'build',
@@ -15,7 +15,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'vertical-zucchini',
-    href: '/grow/vertical-zucchini',
+    href: '/grow/vertical-zucchini/',
     title: 'Growing zucchini up, not out',
     blurb: 'Vertical zucchini saves space and stops the squash bugs cold. Plus when to cut the bottom leaves.',
     bucket: 'grow',
@@ -24,7 +24,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'garden-pests',
-    href: '/grow/garden-pests',
+    href: '/grow/garden-pests/',
     title: 'Reading the early signs of a pest problem',
     blurb: 'By the time you see the damage, it is usually too late. What to look for in week one, before it spreads.',
     bucket: 'grow',

@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import SquareFootPlanner from '@/components/tools/SquareFootPlanner'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Square Foot Planner · Workshed',
+export const metadata = pageMeta({
+  title: 'Square Foot Garden Planner · Workshed',
   description: 'Plan what goes where in a raised bed using square foot spacing. Pick a crop, click squares to place it, and the planner flags companion and antagonist pairings so the right plants end up next to each other.',
-}
+  path: '/tools/square-foot/',
+})
 
 export default function SquareFootPage() {
   return (
@@ -24,7 +25,7 @@ export default function SquareFootPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Planning</span>
       </nav>

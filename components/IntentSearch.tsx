@@ -26,7 +26,6 @@ const SYNONYMS: Record<string, string[]> = {
   worms: ['worm', 'vermicompost'], vermicompost: ['worm', 'compost'],
   layout: ['spacing', 'planner'], spacing: ['layout'],
   recycle: ['recycling', 'sort'], trash: ['waste'], garbage: ['waste'],
-  buy: ['gear'], shop: ['gear'], shopping: ['gear'], recommend: ['gear'], recommendation: ['gear'],
 
   // Verbs — planting & growing → the Grow pillar and planting/timing tools.
   plant: ['grow'], plants: ['grow'], planting: ['grow'],
@@ -55,14 +54,12 @@ const AREA_LABEL: Record<SearchArea, string> = {
   plan: 'Plan',
   build: 'Build',
   grow: 'Grow',
-  gear: 'Gear',
   field: 'Field',
 }
 const AREA_ACCENT: Record<SearchArea, string> = {
   plan: 'var(--sunflower)',
   build: 'var(--rust)',
   grow: 'var(--green)',
-  gear: 'var(--ink)',     // cross-cutting sections use a neutral chip, not a pillar color
   field: 'var(--ink)',
 }
 

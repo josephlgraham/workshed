@@ -1,6 +1,11 @@
+import { pageMeta } from '@/lib/seo'
 import { getSeasonalTasks } from '@/lib/garden'
 
-export const metadata = { title: 'Garden · Workshed' }
+export const metadata = pageMeta({
+  title: 'What to do in the garden this season · Workshed',
+  description: 'What is worth doing in the garden right now, season by season.',
+  path: '/garden/',
+})
 
 export default function GardenPage() {
   const season = getSeasonalTasks()
@@ -17,14 +22,14 @@ export default function GardenPage() {
         paddingBottom: '1rem',
         borderBottom: '1px solid var(--rule)',
       }}>
-        <h2 style={{
+        <h1 style={{
           fontFamily: 'var(--font-serif)',
           fontWeight: 500,
           fontSize: 'clamp(2rem, 4vw, 2.75rem)',
           letterSpacing: '-0.015em',
           color: 'var(--ink)',
           fontVariationSettings: '"opsz" 96',
-        }}>The Garden</h2>
+        }}>The Garden</h1>
         <span style={{
           fontFamily: 'var(--font-sans)',
           fontSize: '0.7rem',

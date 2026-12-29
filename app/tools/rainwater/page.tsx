@@ -1,12 +1,13 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import RainwaterCalculator from '@/components/tools/RainwaterCalculator'
 import Section from '@/components/tools/Section'
 import ShareButton from '@/components/ShareButton'
 
-export const metadata: Metadata = {
-  title: 'Rainwater Harvest Calculator · Workshed',
+export const metadata = pageMeta({
+  title: 'Rainwater Harvesting Calculator · Workshed',
   description: 'How much water can you capture from your roof? Enter your catchment area and a rainfall amount to size a rain barrel, plan overflow, and understand how far the water actually goes.',
-}
+  path: '/tools/rainwater/',
+})
 
 export default function RainwaterPage() {
   return (
@@ -24,7 +25,7 @@ export default function RainwaterPage() {
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/tools" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
+        <a href="/tools/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Tool Shed</a>
         <span>·</span>
         <span>Rainwater</span>
       </nav>

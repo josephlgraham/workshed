@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   },
   description: 'Calculators and tools for the serious gardener.',
   alternates: {
-    canonical: '/',
     types: { 'application/rss+xml': '/feed.xml' },
   },
   openGraph: {

@@ -5,11 +5,10 @@ import LiveSeasonLabel from '@/components/LiveSeasonLabel'
 
 const NAV_LINKS: { href: string; label: string; accent?: string }[] = [
   { href: '/',      label: 'Home'        },
-  { href: '/plan',  label: 'Plan',  accent: 'var(--sunflower)' },
-  { href: '/build', label: 'Build', accent: 'var(--rust)'      },
-  { href: '/grow',  label: 'Grow',  accent: 'var(--green)'     },
-  { href: '/field', label: 'Field Notes' },
-  { href: '/gear',  label: 'Gear'        },
+  { href: '/plan/',  label: 'Plan',  accent: 'var(--sunflower)' },
+  { href: '/build/', label: 'Build', accent: 'var(--rust)'      },
+  { href: '/grow/',  label: 'Grow',  accent: 'var(--green)'     },
+  { href: '/field/', label: 'Field Notes' },
 ]
 
 // Words the masthead intro cycles through before settling on WORKSHED.

@@ -311,7 +311,7 @@ export default function SoilVolumeCalculator() {
                     </p>
                   )}
                   <a
-                    href="/tools/hugelkultur"
+                    href="/tools/hugelkultur/"
                     style={{
                       fontFamily: 'var(--font-serif)',
                       fontSize: '0.82rem',

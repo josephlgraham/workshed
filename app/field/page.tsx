@@ -1,4 +1,9 @@
-export const metadata = { title: 'Field Notes · Workshed' }
+import { pageMeta } from '@/lib/seo'
+export const metadata = pageMeta({
+  title: 'Field Notes · Workshed',
+  description: 'Notes from the garden and the workbench. What got built, what broke, and what it taught.',
+  path: '/field/',
+})
 
 type SmallTagKey = 'growing' | 'watching' | 'pests' | 'reading' | 'building'
 const SMALL_TAG_COLORS: Record<SmallTagKey, string> = {
@@ -41,14 +46,14 @@ export default function FieldPage() {
         paddingBottom: '1rem',
         borderBottom: '1px solid var(--rule)',
       }}>
-        <h2 style={{
+        <h1 style={{
           fontFamily: 'var(--font-serif)',
           fontWeight: 500,
           fontSize: 'clamp(2rem, 4vw, 2.75rem)',
           letterSpacing: '-0.015em',
           color: 'var(--ink)',
           fontVariationSettings: '"opsz" 96',
-        }}>Field Notes</h2>
+        }}>Field Notes</h1>
         <span style={{
           fontFamily: 'var(--font-sans)',
           fontSize: '0.7rem',
@@ -76,12 +81,12 @@ export default function FieldPage() {
           rel="noopener noreferrer"
           style={{ color: 'var(--rust)' }}
         >Facebook page</a>, or{' '}
-        <a href="/contact" style={{ color: 'var(--rust)' }}>send me a note</a>.
+        <a href="/contact/" style={{ color: 'var(--rust)' }}>send me a note</a>.
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         {NOTES.map((note) => (
-          <a key={note.slug} href={`/field/${note.slug}`} style={{
+          <a key={note.slug} href={`/field/${note.slug}/`} style={{
             textDecoration: 'none',
             color: 'inherit',
             display: 'block',

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 
 /* ── COVER TYPES ─────────────────────────────────────────────────────────── */
 
@@ -69,156 +69,33 @@ const PLANTS: Plant[] = [
   { name: 'Leek',                 killTemp: 10, category: 'hardy',       note: 'Very hardy. Can be harvested through winter in many zones. Flavor holds.' },
 ]
 
-/* ── FROST DATES BY ZIP PREFIX ───────────────────────────────────────────── */
-/* NOAA 30-year normals (1991-2020) aggregated by 3-digit zip prefix. */
+/* ── FROST DATES BY ZIP ──────────────────────────────────────────────────── */
+/* public/data/frost/<first 3 digits>.json, built from NOAA's 1991-2020 freeze
+   normals by scripts/build-frost-data.py. A date is null where 32°F comes in
+   too few years for NOAA to give one. */
 
-type FrostEntry = { lastSpring: [number, number]; firstFall: [number, number]; zone: string; region: string }
-
-const FROST_DATES: Record<string, FrostEntry> = {
-  '010': { lastSpring: [5,5],  firstFall: [9,28],  zone: '5b',  region: 'Springfield, MA' },
-  '021': { lastSpring: [4,8],  firstFall: [10,25], zone: '7a',  region: 'Boston, MA' },
-  '028': { lastSpring: [4,15], firstFall: [10,18], zone: '6b',  region: 'Providence, RI' },
-  '030': { lastSpring: [5,15], firstFall: [9,18],  zone: '5a',  region: 'Manchester, NH' },
-  '040': { lastSpring: [5,10], firstFall: [9,25],  zone: '5b',  region: 'Portland, ME' },
-  '044': { lastSpring: [5,15], firstFall: [9,18],  zone: '5a',  region: 'Bangor, ME' },
-  '054': { lastSpring: [5,15], firstFall: [9,18],  zone: '4b',  region: 'Burlington, VT' },
-  '060': { lastSpring: [4,25], firstFall: [10,10], zone: '6b',  region: 'Hartford, CT' },
-  '062': { lastSpring: [4,20], firstFall: [10,12], zone: '7a',  region: 'New Haven, CT' },
-  '070': { lastSpring: [4,15], firstFall: [10,18], zone: '6b',  region: 'Newark, NJ' },
-  '080': { lastSpring: [4,12], firstFall: [10,20], zone: '7a',  region: 'Cherry Hill, NJ' },
-  '100': { lastSpring: [4,5],  firstFall: [11,1],  zone: '7b',  region: 'New York City, NY' },
-  '120': { lastSpring: [5,1],  firstFall: [10,2],  zone: '5b',  region: 'Albany, NY' },
-  '130': { lastSpring: [5,5],  firstFall: [9,28],  zone: '5a',  region: 'Syracuse, NY' },
-  '140': { lastSpring: [5,5],  firstFall: [9,28],  zone: '6a',  region: 'Buffalo, NY' },
-  '144': { lastSpring: [5,5],  firstFall: [9,28],  zone: '6a',  region: 'Rochester, NY' },
-  '150': { lastSpring: [4,28], firstFall: [10,8],  zone: '6a',  region: 'Pittsburgh, PA' },
-  '170': { lastSpring: [4,25], firstFall: [10,10], zone: '6b',  region: 'Harrisburg, PA' },
-  '190': { lastSpring: [4,10], firstFall: [10,22], zone: '7a',  region: 'Philadelphia, PA' },
-  '197': { lastSpring: [4,15], firstFall: [10,20], zone: '7a',  region: 'Wilmington, DE' },
-  '200': { lastSpring: [4,5],  firstFall: [10,28], zone: '7b',  region: 'Washington, DC' },
-  '210': { lastSpring: [4,10], firstFall: [10,22], zone: '7a',  region: 'Baltimore, MD' },
-  '220': { lastSpring: [4,10], firstFall: [10,22], zone: '7a',  region: 'Fairfax, VA' },
-  '230': { lastSpring: [4,5],  firstFall: [10,28], zone: '7b',  region: 'Richmond, VA' },
-  '233': { lastSpring: [3,28], firstFall: [11,5],  zone: '8a',  region: 'Norfolk, VA' },
-  '240': { lastSpring: [4,15], firstFall: [10,18], zone: '7a',  region: 'Roanoke, VA' },
-  '250': { lastSpring: [4,20], firstFall: [10,12], zone: '6b',  region: 'Charleston, WV' },
-  '262': { lastSpring: [4,25], firstFall: [10,8],  zone: '5b',  region: 'Morgantown, WV' },
-  '275': { lastSpring: [3,28], firstFall: [11,5],  zone: '7b',  region: 'Raleigh, NC' },
-  '280': { lastSpring: [3,25], firstFall: [11,8],  zone: '7b',  region: 'Charlotte, NC' },
-  '284': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'Wilmington, NC' },
-  '287': { lastSpring: [4,20], firstFall: [10,12], zone: '6b',  region: 'Asheville, NC' },
-  '290': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'Columbia, SC' },
-  '294': { lastSpring: [3,5],  firstFall: [11,20], zone: '8b',  region: 'Charleston, SC' },
-  '296': { lastSpring: [4,1],  firstFall: [11,1],  zone: '7b',  region: 'Greenville, SC' },
-  '300': { lastSpring: [3,25], firstFall: [11,8],  zone: '7b',  region: 'Atlanta, GA' },
-  '310': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'Macon, GA' },
-  '313': { lastSpring: [3,5],  firstFall: [11,20], zone: '8b',  region: 'Savannah, GA' },
-  '320': { lastSpring: [2,15], firstFall: [12,5],  zone: '9a',  region: 'Jacksonville, FL' },
-  '323': { lastSpring: [2,5],  firstFall: [12,15], zone: '9a',  region: 'Tallahassee, FL' },
-  '327': { lastSpring: [1,28], firstFall: [12,20], zone: '9b',  region: 'Orlando, FL' },
-  '330': { lastSpring: [1,10], firstFall: [12,30], zone: '10b', region: 'Miami, FL' },
-  '335': { lastSpring: [1,20], firstFall: [12,22], zone: '10a', region: 'Tampa, FL' },
-  '350': { lastSpring: [3,20], firstFall: [11,10], zone: '8a',  region: 'Birmingham, AL' },
-  '355': { lastSpring: [4,10], firstFall: [10,25], zone: '7a',  region: 'Huntsville, AL' },
-  '360': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'Montgomery, AL' },
-  '365': { lastSpring: [2,25], firstFall: [11,25], zone: '9a',  region: 'Mobile, AL' },
-  '370': { lastSpring: [3,28], firstFall: [11,2],  zone: '7b',  region: 'Nashville, TN' },
-  '377': { lastSpring: [4,8],  firstFall: [10,25], zone: '7a',  region: 'Knoxville, TN' },
-  '380': { lastSpring: [3,20], firstFall: [11,10], zone: '7b',  region: 'Memphis, TN' },
-  '390': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'Jackson, MS' },
-  '395': { lastSpring: [3,5],  firstFall: [11,22], zone: '8b',  region: 'Gulfport, MS' },
-  '400': { lastSpring: [4,15], firstFall: [10,18], zone: '6b',  region: 'Louisville, KY' },
-  '403': { lastSpring: [4,18], firstFall: [10,15], zone: '6a',  region: 'Lexington, KY' },
-  '430': { lastSpring: [4,28], firstFall: [10,8],  zone: '5b',  region: 'Columbus, OH' },
-  '440': { lastSpring: [4,28], firstFall: [10,8],  zone: '6a',  region: 'Cleveland, OH' },
-  '450': { lastSpring: [4,20], firstFall: [10,15], zone: '6a',  region: 'Cincinnati, OH' },
-  '460': { lastSpring: [4,20], firstFall: [10,15], zone: '5b',  region: 'Indianapolis, IN' },
-  '467': { lastSpring: [4,25], firstFall: [10,8],  zone: '5b',  region: 'Fort Wayne, IN' },
-  '476': { lastSpring: [4,15], firstFall: [10,18], zone: '6a',  region: 'Evansville, IN' },
-  '480': { lastSpring: [5,5],  firstFall: [10,2],  zone: '6a',  region: 'Detroit, MI' },
-  '493': { lastSpring: [5,8],  firstFall: [9,28],  zone: '5b',  region: 'Grand Rapids, MI' },
-  '496': { lastSpring: [5,15], firstFall: [9,18],  zone: '5a',  region: 'Traverse City, MI' },
-  '500': { lastSpring: [4,25], firstFall: [10,5],  zone: '5b',  region: 'Des Moines, IA' },
-  '522': { lastSpring: [4,25], firstFall: [10,5],  zone: '5b',  region: 'Cedar Rapids, IA' },
-  '530': { lastSpring: [5,5],  firstFall: [9,28],  zone: '5a',  region: 'Milwaukee, WI' },
-  '535': { lastSpring: [5,1],  firstFall: [10,2],  zone: '5b',  region: 'Madison, WI' },
-  '541': { lastSpring: [5,10], firstFall: [9,22],  zone: '4b',  region: 'Green Bay, WI' },
-  '550': { lastSpring: [5,5],  firstFall: [9,28],  zone: '4b',  region: 'Minneapolis, MN' },
-  '556': { lastSpring: [5,10], firstFall: [9,22],  zone: '4a',  region: 'Duluth, MN' },
-  '559': { lastSpring: [5,8],  firstFall: [9,25],  zone: '4a',  region: 'Rochester, MN' },
-  '570': { lastSpring: [5,8],  firstFall: [9,25],  zone: '5a',  region: 'Sioux Falls, SD' },
-  '577': { lastSpring: [5,10], firstFall: [9,22],  zone: '5a',  region: 'Rapid City, SD' },
-  '580': { lastSpring: [5,15], firstFall: [9,18],  zone: '4a',  region: 'Fargo, ND' },
-  '585': { lastSpring: [5,15], firstFall: [9,18],  zone: '4a',  region: 'Bismarck, ND' },
-  '590': { lastSpring: [5,18], firstFall: [9,15],  zone: '4b',  region: 'Billings, MT' },
-  '598': { lastSpring: [5,15], firstFall: [9,18],  zone: '5a',  region: 'Missoula, MT' },
-  '606': { lastSpring: [4,18], firstFall: [10,18], zone: '6a',  region: 'Chicago, IL' },
-  '615': { lastSpring: [4,18], firstFall: [10,15], zone: '5b',  region: 'Peoria, IL' },
-  '622': { lastSpring: [4,12], firstFall: [10,20], zone: '6a',  region: 'Springfield, IL' },
-  '629': { lastSpring: [4,2],  firstFall: [10,28], zone: '7a',  region: 'Carbondale, IL' },
-  '630': { lastSpring: [4,8],  firstFall: [10,22], zone: '6b',  region: 'St Louis, MO' },
-  '637': { lastSpring: [4,8],  firstFall: [10,22], zone: '6b',  region: 'Springfield, MO' },
-  '640': { lastSpring: [4,12], firstFall: [10,18], zone: '6a',  region: 'Kansas City, MO' },
-  '660': { lastSpring: [4,12], firstFall: [10,18], zone: '6a',  region: 'Kansas City, KS' },
-  '670': { lastSpring: [4,15], firstFall: [10,15], zone: '6b',  region: 'Wichita, KS' },
-  '680': { lastSpring: [4,20], firstFall: [10,10], zone: '5b',  region: 'Omaha, NE' },
-  '683': { lastSpring: [4,22], firstFall: [10,8],  zone: '5b',  region: 'Lincoln, NE' },
-  '700': { lastSpring: [2,15], firstFall: [11,30], zone: '9a',  region: 'New Orleans, LA' },
-  '707': { lastSpring: [3,1],  firstFall: [11,15], zone: '8b',  region: 'Baton Rouge, LA' },
-  '710': { lastSpring: [3,10], firstFall: [11,10], zone: '8b',  region: 'Shreveport, LA' },
-  '720': { lastSpring: [3,30], firstFall: [10,30], zone: '7b',  region: 'Little Rock, AR' },
-  '722': { lastSpring: [4,5],  firstFall: [10,25], zone: '7a',  region: 'Fayetteville, AR' },
-  '730': { lastSpring: [3,28], firstFall: [11,2],  zone: '7b',  region: 'Oklahoma City, OK' },
-  '740': { lastSpring: [3,28], firstFall: [11,2],  zone: '7a',  region: 'Tulsa, OK' },
-  '750': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'Dallas, TX' },
-  '770': { lastSpring: [2,15], firstFall: [12,5],  zone: '9a',  region: 'Houston, TX' },
-  '780': { lastSpring: [2,20], firstFall: [11,28], zone: '8b',  region: 'San Antonio, TX' },
-  '783': { lastSpring: [2,5],  firstFall: [12,10], zone: '9b',  region: 'Corpus Christi, TX' },
-  '785': { lastSpring: [2,1],  firstFall: [12,15], zone: '9b',  region: 'McAllen, TX' },
-  '786': { lastSpring: [3,1],  firstFall: [11,25], zone: '8b',  region: 'Austin, TX' },
-  '790': { lastSpring: [4,5],  firstFall: [10,28], zone: '7b',  region: 'Amarillo, TX' },
-  '798': { lastSpring: [3,15], firstFall: [11,15], zone: '8a',  region: 'El Paso, TX' },
-  '800': { lastSpring: [5,5],  firstFall: [10,5],  zone: '5b',  region: 'Denver, CO' },
-  '806': { lastSpring: [5,10], firstFall: [9,25],  zone: '5a',  region: 'Colorado Springs, CO' },
-  '809': { lastSpring: [5,25], firstFall: [9,10],  zone: '4a',  region: 'Alamosa, CO' },
-  '813': { lastSpring: [5,20], firstFall: [9,15],  zone: '4b',  region: 'Durango, CO' },
-  '820': { lastSpring: [5,25], firstFall: [9,8],   zone: '4a',  region: 'Cheyenne, WY' },
-  '826': { lastSpring: [5,20], firstFall: [9,12],  zone: '4b',  region: 'Casper, WY' },
-  '836': { lastSpring: [5,10], firstFall: [9,22],  zone: '5b',  region: 'Boise, ID' },
-  '840': { lastSpring: [4,28], firstFall: [10,8],  zone: '7a',  region: 'Salt Lake City, UT' },
-  '845': { lastSpring: [5,5],  firstFall: [9,28],  zone: '6a',  region: 'Provo, UT' },
-  '850': { lastSpring: [2,5],  firstFall: [12,5],  zone: '9b',  region: 'Phoenix, AZ' },
-  '855': { lastSpring: [4,15], firstFall: [10,15], zone: '7a',  region: 'Flagstaff, AZ' },
-  '856': { lastSpring: [3,15], firstFall: [11,1],  zone: '8b',  region: 'Tucson, AZ' },
-  '870': { lastSpring: [4,15], firstFall: [10,18], zone: '7a',  region: 'Albuquerque, NM' },
-  '875': { lastSpring: [4,25], firstFall: [10,5],  zone: '5b',  region: 'Santa Fe, NM' },
-  '880': { lastSpring: [3,28], firstFall: [11,1],  zone: '8a',  region: 'Las Cruces, NM' },
-  '889': { lastSpring: [3,10], firstFall: [11,10], zone: '9a',  region: 'Las Vegas, NV' },
-  '894': { lastSpring: [5,10], firstFall: [9,25],  zone: '6b',  region: 'Reno, NV' },
-  '900': { lastSpring: [1,15], firstFall: [12,15], zone: '10a', region: 'Los Angeles, CA' },
-  '920': { lastSpring: [1,20], firstFall: [12,15], zone: '10a', region: 'San Diego, CA' },
-  '936': { lastSpring: [3,10], firstFall: [11,10], zone: '9a',  region: 'Fresno, CA' },
-  '940': { lastSpring: [2,1],  firstFall: [12,10], zone: '10a', region: 'San Francisco, CA' },
-  '942': { lastSpring: [2,1],  firstFall: [12,10], zone: '10a', region: 'Sacramento, CA' },
-  '950': { lastSpring: [2,20], firstFall: [11,25], zone: '9b',  region: 'San Jose, CA' },
-  '960': { lastSpring: [4,20], firstFall: [10,10], zone: '7a',  region: 'Redding, CA' },
-  '967': { lastSpring: [1,1],  firstFall: [12,31], zone: '11b', region: 'Honolulu, HI' },
-  '970': { lastSpring: [4,15], firstFall: [10,15], zone: '8b',  region: 'Portland, OR' },
-  '975': { lastSpring: [4,10], firstFall: [10,22], zone: '8b',  region: 'Medford, OR' },
-  '979': { lastSpring: [5,10], firstFall: [9,22],  zone: '6b',  region: 'Bend, OR' },
-  '980': { lastSpring: [3,15], firstFall: [11,15], zone: '8b',  region: 'Seattle, WA' },
-  '989': { lastSpring: [5,5],  firstFall: [9,28],  zone: '6a',  region: 'Yakima, WA' },
-  '990': { lastSpring: [5,5],  firstFall: [9,28],  zone: '6b',  region: 'Spokane, WA' },
-  '995': { lastSpring: [5,15], firstFall: [9,10],  zone: '4b',  region: 'Anchorage, AK' },
-  '997': { lastSpring: [5,20], firstFall: [8,28],  zone: '2b',  region: 'Fairbanks, AK' },
+type MonthDay = [number, number]
+type Station = {
+  name: string
+  ft: number
+  last50: MonthDay | null
+  last10: MonthDay | null
+  first50: MonthDay | null
+  first10: MonthDay | null
 }
+type FrostFile = { s: Station[]; z: Record<string, [place: string, station: number, miles: number]> }
+type FrostEntry = { place: string; miles: number; station: Station }
+type Lookup = 'idle' | 'loading' | 'found' | 'missing' | 'error'
 
 /* ── HELPERS ─────────────────────────────────────────────────────────────── */
 
-function lookupFrostByZip(zip: string): FrostEntry | null {
-  const clean = zip.replace(/\D/g, '').slice(0, 5)
-  if (clean.length < 3) return null
-  return FROST_DATES[clean.slice(0, 3)] || null
+async function lookupFrostByZip(zip: string): Promise<FrostEntry | null> {
+  const res = await fetch(`/data/frost/${zip.slice(0, 3)}.json`)
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`frost data ${res.status}`)
+  const file: FrostFile = await res.json()
+  const hit = file.z[zip.slice(3)]
+  return hit ? { place: hit[0], station: file.s[hit[1]], miles: hit[2] } : null
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -238,7 +115,8 @@ type Status = 'unknown' | 'safe' | 'risk' | 'danger'
 export default function FrostCalculator() {
   const [zipCode, setZipCode] = useState('')
   const [frostResult, setFrostResult] = useState<FrostEntry | null>(null)
-  const [zipLookedUp, setZipLookedUp] = useState(false)
+  const [lookup, setLookup] = useState<Lookup>('idle')
+  const latestLookup = useRef(0)
   const [forecastLow, setForecastLow] = useState('')
   const [coverType, setCoverType] = useState('none')
   const [searchTerm, setSearchTerm] = useState('')
@@ -250,9 +128,19 @@ export default function FrostCalculator() {
   const cover = COVER_TYPES.find((c) => c.id === coverType)!
   const effectiveTemp = hasForecast ? forecastNum + cover.degrees : null
 
-  function handleZipLookup() {
-    setFrostResult(lookupFrostByZip(zipCode))
-    setZipLookedUp(true)
+  async function handleZipLookup() {
+    if (zipCode.length !== 5) return
+    const id = ++latestLookup.current
+    setFrostResult(null)
+    setLookup('loading')
+    try {
+      const hit = await lookupFrostByZip(zipCode)
+      if (id !== latestLookup.current) return
+      setFrostResult(hit)
+      setLookup(hit ? 'found' : 'missing')
+    } catch {
+      if (id === latestLookup.current) setLookup('error')
+    }
   }
 
   function plantStatus(p: Plant): Status {
@@ -296,12 +184,13 @@ export default function FrostCalculator() {
       {/* ZIP lookup */}
       <section style={cardStyle}>
         <h2 style={cardHeadStyle}>Find your frost dates</h2>
-        <p style={cardSubStyle}>Enter a US ZIP code. The lookup uses NOAA 30-year averages by 3-digit prefix.</p>
+        <p style={cardSubStyle}>Enter a US ZIP code. The dates are NOAA&rsquo;s 30-year normals from the weather station nearest you.</p>
 
         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-end', flexWrap: 'wrap', marginTop: '1rem' }}>
           <div style={{ flex: 1, minWidth: 180 }}>
-            <label style={labelStyle}>ZIP code</label>
+            <label style={labelStyle} htmlFor="frost-zip">ZIP code</label>
             <input
+              id="frost-zip"
               type="text"
               inputMode="numeric"
               maxLength={5}
@@ -309,7 +198,9 @@ export default function FrostCalculator() {
               onChange={(e) => {
                 const v = e.target.value.replace(/\D/g, '').slice(0, 5)
                 setZipCode(v)
-                if (v.length < 3) { setFrostResult(null); setZipLookedUp(false) }
+                latestLookup.current++
+                setFrostResult(null)
+                setLookup('idle')
               }}
               onKeyDown={(e) => e.key === 'Enter' && handleZipLookup()}
               placeholder="e.g. 35071"
@@ -319,35 +210,28 @@ export default function FrostCalculator() {
           <button
             type="button"
             onClick={handleZipLookup}
-            disabled={zipCode.length < 3}
-            style={{ ...primaryBtnStyle, opacity: zipCode.length < 3 ? 0.4 : 1, cursor: zipCode.length < 3 ? 'default' : 'pointer' }}
+            disabled={zipCode.length !== 5}
+            style={{ ...primaryBtnStyle, opacity: zipCode.length !== 5 ? 0.4 : 1, cursor: zipCode.length !== 5 ? 'default' : 'pointer' }}
             className="ws-frost-lookup"
           >
             Look up
           </button>
         </div>
 
-        {frostResult && (
-          <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--rule)' }}>
-            <div style={{ ...mutedSmallStyle, marginBottom: '0.75rem' }}>
-              {frostResult.region} · Zone {frostResult.zone}
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }} className="ws-frost-results-grid">
-              <ResultBox label="Avg last spring frost" value={fmtFrostDate(frostResult.lastSpring)} accent="var(--green)" hint="Safe to plant warm crops after this" />
-              <ResultBox label="Avg first fall frost"  value={fmtFrostDate(frostResult.firstFall)}  accent="var(--sunflower)" hint="Protect or harvest tender crops before this" />
-              <ResultBox label="Growing season"         value={`${daysInSeason(frostResult.lastSpring, frostResult.firstFall)} days`} accent="var(--ink)" hint="Between last spring and first fall frost" />
-            </div>
+        <div aria-live="polite">
+          {frostResult && <FrostResult entry={frostResult} />}
+          {lookup === 'loading' && <p style={{ ...italicMutedStyle, marginTop: '1rem' }}>Looking.</p>}
+          {lookup === 'missing' && (
             <p style={{ ...italicMutedStyle, marginTop: '1rem' }}>
-              These are 30-year averages by ZIP prefix. Your holler, hilltop, or valley may be a week off in either direction. Track your own frost dates over a few years and adjust. The average knows the region. You know the garden.
+              No record of that ZIP code. Check the number, or try the next town over.
             </p>
-          </div>
-        )}
-
-        {frostResult === null && zipLookedUp && (
-          <p style={{ ...italicMutedStyle, marginTop: '1rem' }}>
-            No data for that ZIP prefix. Try a nearby one.
-          </p>
-        )}
+          )}
+          {lookup === 'error' && (
+            <p style={{ ...italicMutedStyle, marginTop: '1rem' }}>
+              The frost dates did not load. Try again in a minute.
+            </p>
+          )}
+        </div>
       </section>
 
       {/* Forecast + cover */}
@@ -615,6 +499,40 @@ export default function FrostCalculator() {
 }
 
 /* ── SUB-COMPONENTS ──────────────────────────────────────────────────────── */
+
+function FrostResult({ entry }: { entry: FrostEntry }) {
+  const { place, miles, station } = entry
+  const { last50, last10, first50, first10 } = station
+  return (
+    <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--rule)' }}>
+      <div style={{ ...mutedSmallStyle, marginBottom: '0.75rem' }}>
+        {place} · Station: {station.name}, {miles < 1 ? 'under a mile' : miles === 1 ? '1 mile' : `${miles} miles`} away, {station.ft.toLocaleString('en-US')} ft up
+      </div>
+      {last50 && first50 ? (
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }} className="ws-frost-results-grid">
+            <ResultBox label="Avg last spring frost" value={fmtFrostDate(last50)} accent="var(--green)" hint={last10 ? `Half of years run later. Nine in ten are done by ${fmtFrostDate(last10)}` : 'Half of years run later'} />
+            <ResultBox label="Avg first fall frost" value={fmtFrostDate(first50)} accent="var(--sunflower)" hint={first10 ? `Half of years come sooner. One in ten comes before ${fmtFrostDate(first10)}` : 'Half of years come sooner'} />
+            <ResultBox label="Growing season" value={`${daysInSeason(last50, first50)} days`} accent="var(--ink)" hint="Between the two average dates" />
+          </div>
+          <p style={{ ...italicMutedStyle, marginTop: '1rem' }}>
+            {last10 && <>As far as frost goes, tender plants are a fair bet after {fmtFrostDate(last10)}. Warm soil is a separate question. </>}
+            These are 1991-2020 normals from one station. Your holler, hilltop, or valley may be a week or more off in either direction, especially if you sit much higher or lower than it does. The average knows the region. You know the garden.
+          </p>
+        </>
+      ) : (
+        <p style={{ ...italicMutedStyle, margin: 0 }}>
+          Most years this station never reaches 32°F, so there is no average frost date to give you. Watch the forecast in the coldest weeks and keep a sheet handy.
+        </p>
+      )}
+      {miles > 40 && (
+        <p style={{ ...italicMutedStyle, marginTop: '0.75rem' }}>
+          That station is a long way from you. Treat these dates as a rough guess.
+        </p>
+      )}
+    </div>
+  )
+}
 
 function ResultBox({ label, value, accent, hint }: {
   label: string; value: string; accent: string; hint: string

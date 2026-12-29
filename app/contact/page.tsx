@@ -1,9 +1,10 @@
-import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: 'Contact · Workshed',
   description: 'Get in touch.',
-}
+  path: '/contact/',
+})
 
 export default function ContactPage() {
   return (

@@ -33,12 +33,12 @@ const data: SiteData = {
   },
 
   tools: [
-    { emoji: '🌱', label: 'Soil volume', href: '/tools/soil-volume' },
-    { emoji: '🌧', label: 'Rainwater', href: '/tools/rainwater' },
-    { emoji: '❄️', label: 'Frost protection', href: '/tools/frost-dates' },
-    { emoji: '🌱', label: 'Seed starting calendar', href: '/tools/seed-starting' },
-    { emoji: '🪵', label: 'Mulch calculator', href: '/tools/mulch' },
-    { emoji: '📐', label: 'Square foot planner', href: '/tools/square-foot' },
+    { emoji: '🌱', label: 'Soil volume', href: '/tools/soil-volume/' },
+    { emoji: '🌧', label: 'Rainwater', href: '/tools/rainwater/' },
+    { emoji: '❄️', label: 'Frost protection', href: '/tools/frost-dates/' },
+    { emoji: '🌱', label: 'Seed starting calendar', href: '/tools/seed-starting/' },
+    { emoji: '🪵', label: 'Mulch calculator', href: '/tools/mulch/' },
+    { emoji: '📐', label: 'Square foot planner', href: '/tools/square-foot/' },
   ],
 
   latestNote: {

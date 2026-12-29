@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import ShareButton from '@/components/ShareButton'
@@ -6,6 +7,7 @@ import ShareButton from '@/components/ShareButton'
 // Add new notes here as they publish. Matches the slugs in /field/page.tsx and feed.xml.
 const NOTES: Record<string, {
   title: string
+  excerpt: string
   date: string
   tag: string
   tagLabel: string
@@ -13,6 +15,7 @@ const NOTES: Record<string, {
 }> = {
   'workshed-has-a-facebook-page-now': {
     title: 'Workshed has a Facebook page now',
+    excerpt: 'A place to put the other half of it. What you’re growing, what worked, what didn’t.',
     date: '2026-08-16',
     tag: 'building',
     tagLabel: 'Announcement',
@@ -75,6 +78,7 @@ const NOTES: Record<string, {
   },
   'a-ram-pump-for-the-stream': {
     title: 'A ram pump for the stream',
+    excerpt: 'There is a stream below the house and no power within reach of it. A hydraulic ram does not need any.',
     date: '2026-05-31',
     tag: 'building',
     tagLabel: 'Building',
@@ -191,10 +195,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const note = NOTES[slug]
   if (!note) return { title: 'Not Found · Workshed' }
-  return {
+  return pageMeta({
     title: `${note.title} · Workshed`,
-    description: note.title,
-  }
+    description: note.excerpt,
+    path: `/field/${slug}/`,
+  })
 }
 
 export default async function FieldNotePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -220,7 +225,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
         gap: '0.5rem',
         alignItems: 'center',
       }}>
-        <a href="/field" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Field Notes</a>
+        <a href="/field/" style={{ color: 'var(--ink-muted)', textDecoration: 'none' }}>Field Notes</a>
         <span>·</span>
         <span style={{ color: TAG_COLORS[note.tag] ?? 'var(--ink-muted)' }}>{note.tagLabel}</span>
       </nav>
@@ -269,7 +274,7 @@ export default async function FieldNotePage({ params }: { params: Promise<{ slug
         paddingTop: '1.5rem',
         borderTop: '1px solid var(--rule)',
       }}>
-        <a href="/field" style={{
+        <a href="/field/" style={{
           fontFamily: 'var(--font-sans)',
           fontSize: '0.8rem',
           letterSpacing: '0.08em',

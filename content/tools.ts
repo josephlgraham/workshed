@@ -4,7 +4,7 @@ export const tools: Tool[] = [
   // ── LIVE ──────────────────────────────────────────────────────────────────
   {
     slug: 'rainwater',
-    href: '/tools/rainwater',
+    href: '/tools/rainwater/',
     label: 'Rainwater Harvest Calculator',
     blurb: 'How much water you can capture from your roof, by month. Pick your conditions, get the answer, and see what size cistern actually makes sense for your setup.',
     category: 'water',
@@ -17,7 +17,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'seed-starting',
-    href: '/tools/seed-starting',
+    href: '/tools/seed-starting/',
     label: 'Seed Starting Calendar',
     blurb: 'Back out from your last frost date. Honest about the margin.',
     category: 'planting',
@@ -29,7 +29,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'mulch',
-    href: '/tools/mulch',
+    href: '/tools/mulch/',
     label: 'Mulch Calculator',
     blurb: 'Cubic yards by bed. Bags versus bulk, settled.',
     category: 'soil',
@@ -42,7 +42,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'square-foot',
-    href: '/tools/square-foot',
+    href: '/tools/square-foot/',
     label: 'Square Foot Planner',
     blurb: 'What fits where, without the spreadsheet headache.',
     category: 'planting',
@@ -54,7 +54,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'soil-volume',
-    href: '/tools/soil-volume',
+    href: '/tools/soil-volume/',
     label: 'Soil Volume Calculator',
     blurb: 'How much soil fills the bed. Cubic feet, cubic yards, bags to buy.',
     category: 'soil',
@@ -67,7 +67,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'frost-dates',
-    href: '/tools/frost-dates',
+    href: '/tools/frost-dates/',
     label: 'Frost Date Planner',
     blurb: 'First and last frost by your location. The calendar that actually matters.',
     category: 'planting',
@@ -82,7 +82,7 @@ export const tools: Tool[] = [
   // ── COMING SOON ───────────────────────────────────────────────────────────
   {
     slug: 'compost-ratio',
-    href: '/tools/compost-ratio',
+    href: '/tools/compost-ratio/',
     label: 'Compost Ratio Calculator',
     blurb: 'Browns and greens, worked out so the pile actually heats up.',
     category: 'soil',
@@ -94,7 +94,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'sun-calculator',
-    href: '/tools/sun-calculator',
+    href: '/tools/sun-calculator/',
     label: 'Sun Calculator',
     blurb: 'Hours of direct sun. Plants that want exactly that.',
     category: 'planning',
@@ -106,7 +106,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'seed-spacing',
-    href: '/tools/seed-spacing',
+    href: '/tools/seed-spacing/',
     label: 'Seed Spacing & Yield',
     blurb: 'Plant count plus a rough harvest estimate for a row or bed.',
     category: 'planting',
@@ -118,7 +118,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'moon-phase',
-    href: '/tools/moon-phase',
+    href: '/tools/moon-phase/',
     label: 'Moon Phase Planting',
     blurb: 'No scientific basis. Big search volume. Included for completeness.',
     category: 'misc',
@@ -133,7 +133,7 @@ export const tools: Tool[] = [
   // ── ON THE HORIZON ────────────────────────────────────────────────────────
   {
     slug: 'companion-matrix',
-    href: '/tools/companion-matrix',
+    href: '/tools/companion-matrix/',
     label: 'Companion Planting Matrix',
     blurb: 'The researched version, not the Pinterest version.',
     category: 'planting',
@@ -145,7 +145,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'pest-id',
-    href: '/tools/pest-id',
+    href: '/tools/pest-id/',
     label: 'Pest ID & Response',
     blurb: 'Identify the pest. Know the response.',
     category: 'misc',
@@ -157,7 +157,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'drip',
-    href: '/tools/drip',
+    href: '/tools/drip/',
     label: 'Drip Irrigation Planner',
     blurb: 'Emitter count, gallons per hour, run time per bed.',
     category: 'water',
@@ -170,7 +170,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'trellis',
-    href: '/tools/trellis',
+    href: '/tools/trellis/',
     label: 'Trellis Selector',
     blurb: 'By crop, height, weight load.',
     category: 'structure',
@@ -183,7 +183,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'hugelkultur',
-    href: '/tools/hugelkultur',
+    href: '/tools/hugelkultur/',
     label: 'Hugelkultur Calculator',
     blurb: 'Wood, soil, compost ratios for a mound bed.',
     category: 'soil',
@@ -196,7 +196,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'worm-bin',
-    href: '/tools/worm-bin',
+    href: '/tools/worm-bin/',
     label: 'Worm Bin Sizer',
     blurb: 'Household size to bin size to feeding rate.',
     category: 'soil',

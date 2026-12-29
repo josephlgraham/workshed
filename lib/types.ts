@@ -72,8 +72,8 @@ export interface Article {
 }
 
 /** The areas the intent search can point you at: the three pillars plus the
- *  two cross-cutting sections (Gear, Field Notes). Drives the result chip. */
-export type SearchArea = Bucket | 'gear' | 'field'
+ *  one cross-cutting section (Field Notes). Drives the result chip. */
+export type SearchArea = Bucket | 'field'
 
 /** Flattened entry the client-side intent search indexes over. */
 export interface SearchEntry {
